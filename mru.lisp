@@ -143,6 +143,7 @@ were "triggered" because of an invocation of "run-or-raise".
         (setf *cycle* nil)))
     (format *the-current-trace-output* "~&on destroy AFTER~%  win: ~a ~%  history: ~a ~%  cycle: ~a~%" win *focus-history* *cycle*)))
 
+;; N.B. add-hook is idempotent (it uses adjoin + setf)
 (add-hook *focus-window-hook* 'on-focus-window)
 (add-hook *destroy-window-hook* 'on-destroy-window)
 

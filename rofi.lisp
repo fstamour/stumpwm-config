@@ -1,9 +1,7 @@
 (in-package #:stumpwmrc)
 
 (defun rofi (mode)
-  (run-shell-command (concat "rofi -show " mode
-                             ;; " -m " (write-to-string (head-number (current-head)))
-                             )))
+  (run-shell-command (concat "rofi -show " mode)))
 
 (defcommand rofi-run () ()
   (rofi "run -sidebar-mode"))
@@ -13,11 +11,6 @@
 
 (defcommand rofi-windowcd () ()
   (rofi "windowcd"))
-
-
-(define-key *top-map* (menu-key "C-~A") "rofi-run")
-(define-key *top-map* (menu-key "M-~A") "rofi-windowcd")
-
 
 (defun choose (choices &key (prompt "Choose"))
   "Wrap rofi to choose something."

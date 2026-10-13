@@ -16,23 +16,14 @@
 
 ;;; Configuring the prefix key
 
-(defparameter +menu-key+
-  #-freebsd "Menu"
-  #+freebsd "XF86MenuKB"
-  "Variable that contains the key designator for the \"menu key\".")
-
-(defun menu-key (&optional control-string)
-  "Helper to get variations of the menu key."
-  (if control-string
-      (kbd (format nil control-string +menu-key+))
-      (kbd +menu-key+)))
-
 ;; Prefix key
-;; (set-prefix-key (menu-key))
 (set-prefix-key (kbd "s-z"))
 
-;; Use "Shift-menu" to send the prefix key (menu)
-(define-key *top-map* (menu-key "S-~A") "send-escape")
+;; Use s-z s-z to send the prefix key
+(define-key *root-map* (kbd "s-z") "send-escape")
+
+
+;;; Undoing previous bindings
 
 ;; Freeing the super key for more stuff
 (undefine-key *top-map* (kbd "s-h"))
@@ -49,18 +40,23 @@
 (undefine-key *top-map* (kbd "s-o"))
 (undefine-key *top-map* (kbd "s-n"))
 (undefine-key *top-map* (kbd "s-p"))
+(undefine-key *top-map* (kbd "s-q"))
+(undefine-key *top-map* (kbd "s-s"))
+
+
+;;; Delete and kill windows
 
 ;; I don't want the default "Prefix-k" to close windows, it's too easy
 ;; to type by accident, and I want to use it for run-or-raise
 ;; keepassxc
+(undefine-key *root-map* (kbd "k"))
+(undefine-key *root-map* (kbd "K"))
+(undefine-key stumpwm::*group-root-map* (kbd "K"))
+(undefine-key *root-map* (kbd "C-k"))
+
+(define-key *top-map* (kbd "M-F4") "delete")
 (define-key *root-map* (kbd "M-F4") "delete")
-(define-key *root-map* (kbd "K") "delete")
 (define-key *root-map* (kbd "C-M-F4") "kill") ; ≈ kill -9
-
-(define-key *root-map* (kbd "k") nil)
-(define-key stumpwm::*group-root-map* (kbd "k") nil)
-
-;;(describe-key (list (kbd "Menu") (kbd "k")))
 
 
 ;;; Configuring behaviours
@@ -194,16 +190,9 @@
 (defcommand steam-run-or-raise () ()
             (run-or-raise "flatpak run com.valvesoftware.Steam" '(:class "Steam")))
 
-(defcommand quick () ()
-  (run-shell-command "~/bin/myc quick"))
-
-(define-key *root-map* (kbd "q") "quick")
-(define-key *top-map* (kbd "s-q") "quick")
-
-(defcommand snippets () ()
-  (run-shell-command "~/bin/snippets"))
-
-(define-key *top-map* (kbd "s-s") "snippets")
+;; reminder: right control is mapped to "hyper"
+(define-key *top-map* (kbd "H-r") "rofi-run")
+(define-key *top-map* (kbd "H-TAB") "rofi-windowcd")
 
 
 ;;; DWIM scripts

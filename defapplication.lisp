@@ -7,6 +7,7 @@
 (in-package #:stumpwmrc)
 
 ;; TODO defclass application
+;; TODO undefapplication (or defapplication :undefine)
 
 (defun defapplication/docstring (name type)
   "Generate the docstring for the command."

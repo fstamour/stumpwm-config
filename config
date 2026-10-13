@@ -264,10 +264,12 @@
   (ignore-errors
    (run-commands "kitty")))
 
-(run-commands "emacs"
-              "kitty"
-              "firefox"
-              "emacs")
+(when *initializing*
+  (run-commands "emacs"
+                "teams-run-or-raise"
+                "kitty"
+                "firefox"
+                "emacs-run-or-raise"))
 
 
 ;;; Done!

@@ -40,8 +40,6 @@
 (undefine-key *top-map* (kbd "s-o"))
 (undefine-key *top-map* (kbd "s-n"))
 (undefine-key *top-map* (kbd "s-p"))
-(undefine-key *top-map* (kbd "s-q"))
-(undefine-key *top-map* (kbd "s-s"))
 
 
 ;;; Delete and kill windows
@@ -190,14 +188,32 @@
 (defcommand steam-run-or-raise () ()
             (run-or-raise "flatpak run com.valvesoftware.Steam" '(:class "Steam")))
 
+
+;;; DWIM scripts
+
+(defcommand quick () ()
+  (run-shell-command "myc quick"))
+
+(defcommand snippets () ()
+  (run-shell-command "kitty-run snippets"))
+
+(defcommand task-capture () ()
+  (run-shell-command "kitty-run task-capture"))
+
+(defcommand open-repo-page () ()
+  (run-shell-command "kitty-run clone clone -o"))
+
+(define-key *root-map* (kbd "q") "quick")
+(define-key *top-map* (kbd "s-q") "quick")
+ #| that's odd, the key is actually super+backtick, but stumpwm reports it as s-< |#
+(define-key *top-map* (kbd "s-quoteleft") "open-repo-page")
+(define-key *top-map* (kbd "s-s") "snippets")
+(define-key *top-map* (kbd "s-SPC") "task-capture")
+
 ;; reminder: right control is mapped to "hyper"
 (define-key *top-map* (kbd "H-r") "rofi-run")
 (define-key *top-map* (kbd "H-TAB") "rofi-windowcd")
 
-
-;;; DWIM scripts
-
-;; TODO Move those scripts into this repository
 ;; (define-key *root-map* (kbd "C-t") "exec ~/bin/dwim select-tmux")
 
 
@@ -206,7 +222,12 @@
 ;; Take a screenshot
 (defcommand screenshot () ()
   (run-shell-command "flameshot gui"))
+
+(defcommand ocr () ()
+  (run-shell-command "ocr"))
+
 (define-key *top-map* (kbd "SunPrint_Screen") "screenshot")
+(define-key *top-map* (kbd "s-SunPrint_Screen") "ocr")
 
 ;; Only on my laptop
 (when (laptop-p)
@@ -257,8 +278,7 @@
   (run-commands "emacs"
                 "teams-run-or-raise"
                 "kitty"
-                "firefox"
-                "emacs-run-or-raise"))
+                "firefox"))
 
 
 ;;; Done!
